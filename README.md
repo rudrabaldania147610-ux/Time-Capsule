@@ -2,139 +2,39 @@
 
 ## 📌 About the Project
 
-**Time Capsule – Letters to Your Future Self** is a menu-driven Python application that allows users to write and save messages for their future selves.
+A Python-based command-line vault that lets you seal personal notes, goals, and predictions behind future unlock dates using JSON persistence and date-driven access controls.
 
-Users can create a digital time capsule by entering a title, personal message, and unlock date. The saved message remains locked until the selected date. Once the unlock date arrives, users can open and read their messages.
+🔍 OverviewChronoVault is an interactive, console-driven journaling utility built around delayed gratification. Rather than storing ordinary notes, users compose messages assigned to a specific future release date. Until the system clock reaches that target date, the application keeps the contents sealed—displaying a live countdown of remaining days while automatically persisting all records across sessions.
 
-The main purpose of this project is to help users save their goals, memories, thoughts, and predictions and revisit them in the future.
+🎯 Core ObjectivesObject-Oriented Modeling: Encapsulate capsule attributes, lock states, and countdown calculations within structured Python classes.Data Serialization: Maintain a persistent local vault by serializing lists and dictionaries into JSON format.Temporal Logic: Compute date deltas and validate unlock thresholds using Python's datetime module.Defensive Input Handling: Guard against malformed date strings, past dates, blank titles, and duplicate entries using structured exception handling.Interactive CLI Architecture: Provide a clean, menu-driven terminal workflow for managing sealed and unlocked entries.
 
-## 🎯 Objectives
+⚡ Functional CapabilitiesFeatureDescriptionSeal New CapsuleRecords a unique title, personal message, and target unlock date (YYYY-MM-DD).Vault InventoryLists all stored capsules alongside their scheduled unlock dates and current status (Locked vs. Ready).Unlock & ReadEvaluates the current date against the target date; reveals the message if ready, or reports exact days remaining if still sealed.Upcoming Release TrackerScans all locked entries to highlight the capsule closest to its unlock date.Auto-Sync StorageAutomatically writes updates to capsules.json and reloads existing vaults on startup.Strict ValidationRejects empty titles, duplicate capsule names, past unlock dates, and invalid date formats.
 
-- To understand Object-Oriented Programming using classes and objects.
-- To use lists and dictionaries for storing data.
-- To perform date calculations and comparisons.
-- To implement file handling for permanent data storage.
-- To handle invalid inputs using exception handling.
-- To develop a menu-driven Python application.
+🧰 Tech StackLanguage: Python 3.xStandard Library Modules:datetime (Date parsing, comparisons, and countdown deltas)json (Structured file serialization and deserialization)Programming Paradigms: Object-Oriented Programming (OOP), File I/O, Exception Handling
 
-## ✨ Features
-
-1. **Create a Capsule:** Create a capsule with a title, message, and unlock date.
-2. **View All Capsules:** Display all saved capsules with their unlock dates and status.
-3. **Open a Capsule:** Read the message only when the unlock date is reached.
-4. **Next Capsule to Unlock:** Find the nearest upcoming locked capsule.
-5. **Automatic Saving:** Save capsule details in a JSON file.
-6. **Load Saved Capsules:** Retrieve previously saved capsules when the program starts.
-7. **Input Validation:** Prevent empty titles, duplicate titles, past dates, and invalid date formats.
-8. **Days Remaining:** Display the number of days left before a locked capsule can be opened.
-
-## 🛠️ Technologies Used
-
-- **Programming Language:** Python
-- **Modules:**
-  - `datetime` – Date handling and comparison.
-  - `json` – Saving and loading capsule data.
-- **Concepts:**
-  - Classes and Objects
-  - Lists and Dictionaries
-  - Loops and Conditional Statements
-  - Functions
-  - File Handling
-  - Exception Handling
-
-## 📂 Project Structure
-
-```text
-Time_Capsule/
+📁 Directory LayoutPlaintextChronoVault-Time-Capsule/
 │
-├── main.py
-├── capsules.json
-├── README.md
+├── main.py              # CLI menu loop, Capsule class, and vault management logic
+├── capsules.json        # Auto-generated JSON storage for sealed messages
+├── README.md            # Project documentation
 │
-└── Screenshots/
+└── Screenshots/         # Execution captures demonstrating core workflows
     ├── main_menu.png
     ├── create_capsule.png
     ├── view_capsules.png
     ├── locked_capsule.png
     ├── next_capsule.png
     └── ready_capsule.png
-```
 
-## ▶️ How to Run the Project
+🚀 Quick Start
+1. Clone the RepositoryBashgit clone YOUR_GITHUB_REPOSITORY_LINK
+cd ChronoVault-Time-Capsule
+2. Run the ApplicationEnsure Python 3 is installed, then launch the CLI from your terminal or VS Code:Bashpython main.py
 
-**Step 1:** Clone the repository.
+🧪 Validation & Test MatrixThe application enforces strict data integrity rules verified against the following scenarios:ScenarioSystem BehaviorValid capsule detailsCapsule is sealed and written to capsules.json.Blank title inputRejected with a prompt requiring a non-empty title.Duplicate title inputBlocked to prevent overwriting existing vault entries.Past unlock dateRejected; target date must be today or in the future.Malformed date formatCaught via exception handling with format guidance (YYYY-MM-DD).Target date set to todayCapsule initializes in a Ready state and can be opened immediately.Target date in the futureCapsule initializes as Locked until the scheduled date arrives.Application restartExisting entries are automatically restored from capsules.json.Attempting to open a locked entryAccess denied; displays exact number of days remaining.Attempting to open a ready entryDisplays the full stored message.
 
-```bash
-git clone YOUR_GITHUB_REPOSITORY_LINK
-```
+⚠️ Security & Storage NoteTime locks are enforced solely at the application layer. Because records are saved as plain-text JSON inside capsules.json, anyone with direct file access can inspect the raw contents. Avoid storing sensitive passwords or confidential data.
 
-**Step 2:** Open the project folder in VS Code.
+🧠 Concepts DemonstratedClasses & Objects: Designing cohesive data models with custom methods for status evaluation.Persistent File I/O: Reading and writing structured JSON data safely across program executions.Date Arithmetic: Calculating timedelta differences between date.today() and scheduled release dates.Input Sanitization: Preventing runtime crashes from bad user input using try-except blocks.
 
-**Step 3:** Run the Python program.
-
-```bash
-python main.py
-```
-
-**Step 4:** Select an option from the menu and use the Time Capsule application.
-
-## 📸 Screenshots
-
-Add screenshots of your program execution in the `Screenshots` folder.
-
-The screenshots should demonstrate:
-
-- Main menu
-- Creating a new capsule
-- Viewing all capsules
-- Opening a locked capsule
-- Checking the next capsule to unlock
-- Opening a ready capsule
-
-## 🧪 Testing
-
-The following test cases are used to check the application:
-
-| Test Case | Expected Result |
-|---|---|
-| Create a capsule with valid details | Capsule sealed successfully |
-| Enter an empty title | Error message displayed |
-| Enter a duplicate title | Duplicate title rejected |
-| Enter a past date | Past date rejected |
-| Enter an invalid date format | Error message displayed |
-| Enter today's date | Capsule becomes Ready |
-| Enter a future date | Capsule remains Locked |
-| Restart the application | Previously saved capsules are loaded |
-| Open a locked capsule | Days remaining displayed |
-| Open a ready capsule | Saved message displayed |
-
-## 📚 Learning Outcomes
-
-Through this project, I learned how to:
-
-- Create and use classes and objects in Python.
-- Store and manage data using lists and dictionaries.
-- Work with dates using the `datetime` module.
-- Read and write data using JSON file handling.
-- Apply loops, conditions, and functions.
-- Handle errors and invalid user inputs.
-- Develop a practical menu-driven application.
-
-## ⚠️ Limitation
-
-The capsule lock works only within the Python application. The messages are stored as readable text in the JSON file. Anyone who opens the file can read the messages, so confidential or private information should not be stored.
-
-## 👩‍💻 Author
-
-**Python Mini Project – Mini Project 4**
-
-## 📄 Project Information
-
-- **Project Name:** Time Capsule – Letters to Your Future Self
-- **Project Type:** Python Mini Project
-- **Language:** Python
-- **Category:** File Handling and Object-Oriented Programming
-
----
-
-⭐ If you find this project useful, feel free to explore the source code and learn from it.
+📌 Project MetadataTitle: ChronoVault: Digital Time Capsule CLILanguage: Python 3 (Standard Library)Focus Areas: Object-Oriented Programming, Date Arithmetic, JSON PersistenceAuthor: Python Mini Project – Mini Project 4
